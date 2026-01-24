@@ -1,0 +1,42 @@
+paths:
+  /api/mocks/mockingpets:
+    get:
+      summary: Obtiene 100 mascotas simuladas.
+      tags:
+        - Mocks
+      responses:
+        200:
+          description: Lista de mascotas generada con éxito.
+
+  /api/mocks/mockingusers:
+    get:
+      summary: Obtiene 50 usuarios simulados.
+      tags:
+        - Mocks
+      responses:
+        200:
+          description: Lista de usuarios generada con éxito.
+
+  /api/mocks/generateData:
+    post:
+      summary: Genera e inserta datos en la base de datos.
+      tags:
+        - Mocks
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                users:
+                  type: number
+                  example: 10
+                pets:
+                  type: number
+                  example: 5
+      responses:
+        200:
+          description: Datos insertados correctamente.
+        400:
+          description: Faltan parámetros requeridos.
