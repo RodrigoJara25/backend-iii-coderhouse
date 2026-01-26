@@ -3,7 +3,8 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
-    "dev": "node --watch src/app.js"
+    "dev": "node --watch src/app.js",
+    "test:api": "set NODE_OPTIONS=--experimental-vm-modules && npx jest ./src/test/mocks.test.js --forceExit"
   },
   "keywords": [],
   "author": "",
@@ -19,5 +20,9 @@
     "mongoose": "^9.1.3",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.2.2"
   }
 }
